@@ -290,7 +290,7 @@ Semidúplex: mientras la radio recibe, el audio de la red se descarta.
 
 - **Audio de RX entrecortado o robótico**: alcance del Bluetooth. Mantenga el
   adaptador cerca del equipo; la Raspberry Pi comparte un solo chip para Wi-Fi
-  y Bluetooth (en la Pi 3B y la Zero 2 W, mejor usar cable de red). Con ~6 %
+  y Bluetooth. Con ~6 %
   de tramas mSBC dañadas la voz se corta; junto a la Pi fue 0,6 %.
 - **Radio trabada en TX**: k-link siempre suelta FF/REWIND con otra tecla (si
   no, BlueZ sigue repitiendo la pulsación) y desconecta el adaptador si no
