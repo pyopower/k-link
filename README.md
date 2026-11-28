@@ -1,5 +1,7 @@
 # k-link
 
+**English** · [Español](README.es.md)
+
 Radio gateway through a **Bluetooth K-plug PTT adapter**: link a handheld
 radio to AllStarLink, DVSwitch, EchoLink (SvxLink), APRS and any other audio
 application, with no cables or sound card between the computer and the radio.
