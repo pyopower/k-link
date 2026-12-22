@@ -42,6 +42,7 @@ class Gateway:
                 self.links.append(cls(self, cfg))
         self.state = self.IDLE
         self.link_up = False
+        self.last_up = time.monotonic()
         self.txq = asyncio.Queue(maxsize=500)
         self.tx_owner = None
         self.last_tx_frame = 0.0
@@ -233,7 +234,10 @@ class Gateway:
             await self._guard_links(await bluez_nodes(self.bt.mac))
             await asyncio.sleep(0.1)
             return last_check
-        if now - last_check > 5 and self.state == self.IDLE:
+        # Adapter switched off for a while: page it every minute, not every 5 s
+        # (each failed attempt also makes bluetoothd log an error).
+        absent = not self.link_up and now - self.last_up > 600
+        if now - last_check > (60 if absent else 5) and self.state == self.IDLE:
             last_check = now
             up = await self.bt.connected()
             if not up:
@@ -245,6 +249,8 @@ class Gateway:
             elif not self.link_up:
                 self.event("adapter connected")
             self.link_up = up
+            if up:
+                self.last_up = time.monotonic()
         self.nodes = await bluez_nodes(self.bt.mac)
         await self._guard_links(self.nodes)
         if self.state == self.IDLE and now >= self.rx_blocked_until:
