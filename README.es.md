@@ -89,8 +89,8 @@ Debian / Raspberry Pi OS / Ubuntu (instala también BlueZ y PipeWire), con el
 .deb de [Releases](https://github.com/pyopower/k-link/releases):
 
 ```sh
-wget https://github.com/pyopower/k-link/releases/download/v0.3.0/k-link_0.3.0_all.deb
-sudo apt install ./k-link_0.3.0_all.deb    # o generarlo con packaging/build-deb.sh
+wget https://github.com/pyopower/k-link/releases/download/v0.3.1/k-link_0.3.1_all.deb
+sudo apt install ./k-link_0.3.1_all.deb    # o generarlo con packaging/build-deb.sh
 ```
 
 o en cualquier sistema con Python 3.9 o superior:

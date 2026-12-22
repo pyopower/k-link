@@ -85,7 +85,7 @@ and pair the adapter. Download it from the
 Debian / Raspberry Pi OS / Ubuntu (pulls in BlueZ and PipeWire):
 
 ```sh
-sudo apt install ./k-link_0.2.0_all.deb    # build it with packaging/build-deb.sh
+sudo apt install ./k-link_0.3.1_all.deb    # build it with packaging/build-deb.sh
 ```
 
 or anywhere with Python 3.9+:
